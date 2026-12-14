@@ -1,0 +1,84 @@
+import constants
+
+export func exp(x: float) -> float:
+	if x != x or x < -700.0 or x > 700.0:
+		throw "exp accepts finite values in [-700, 700]"
+	auto exponent = convert(round(x / constants.LN2), int)?
+	var scaled: float = convert(exponent, float)?
+	auto residual = x - scaled * constants.LN2
+	auto term = 1.0
+	auto result = term
+	for n: int in 1..18:
+		var divisor: float = convert(n, float)?
+		term *= residual / divisor
+		result += term
+	if exponent < 0:
+		return result / (2.0 ** (-exponent))
+	return result * (2.0 ** exponent)
+
+export func expm1(x: float) -> float:
+	if abs(x) > 0.125 or x != x:
+		return exp(x) - 1.0
+	auto term = x
+	auto result = x
+	for n: int in 2..18:
+		var divisor: float = convert(n, float)?
+		term *= x / divisor
+		result += term
+	return result
+
+export func ln(x: float) -> float:
+	if x <= 0.0 or x - x != 0.0:
+		throw "ln requires a finite positive value"
+	auto normalized = x
+	auto exponent = 0.0
+	while normalized < 1.0:
+		normalized *= 2.0
+		exponent -= 1.0
+	while normalized >= 2.0:
+		normalized *= 0.5
+		exponent += 1.0
+	auto z = (normalized - 1.0) / (normalized + 1.0)
+	auto square = z * z
+	auto power = z
+	auto result = power
+	for n: int in 1..24:
+		power *= square
+		var order: float = convert(n, float)?
+		result += power / (2.0 * order + 1.0)
+	return 2.0 * result + exponent * constants.LN2
+
+export func log1p(x: float) -> float:
+	if abs(x) > 0.125 or x != x:
+		return ln(1.0 + x)
+	auto power = x
+	auto result = x
+	for n: int in 2..24:
+		power *= -x
+		var order: float = convert(n, float)?
+		result += power / order
+	return result
+
+export func log2(x: float) -> float:
+	return ln(x) / constants.LN2
+
+export func log10(x: float) -> float:
+	return ln(x) / constants.LN10
+
+export func pow_real(base: float, exponent: float) -> float:
+	return exp(exponent * ln(base))
+
+export func sinh(x: float) -> float:
+	auto positive = expm1(x)
+	auto negative = expm1(-x)
+	return (positive - negative) * 0.5
+
+export func cosh(x: float) -> float:
+	return (exp(x) + exp(-x)) * 0.5
+
+export func tanh(x: float) -> float:
+	if abs(x) >= 20.0:
+		return 1.0 if x > 0.0 else -1.0
+	auto term = expm1(2.0 * abs(x))
+	auto ratio = term / (term + 2.0)
+	return -ratio if x < 0.0 else ratio

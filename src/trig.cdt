@@ -1,0 +1,98 @@
+import constants
+
+export func radians(degrees: float) -> float:
+	return degrees * (constants.PI / 180.0)
+
+export func degrees(angle: float) -> float:
+	return angle * (180.0 / constants.PI)
+
+export func wrap_angle(angle: float) -> float:
+	if angle - angle != 0.0:
+		throw "angle must be finite"
+	auto reduced = angle % constants.TAU
+	if reduced > constants.PI:
+		return reduced - constants.TAU
+	if reduced < -constants.PI:
+		return reduced + constants.TAU
+	return reduced
+
+export func sin(angle: float) -> float:
+	auto x = wrap_angle(angle)
+	if x > constants.HALF_PI:
+		x = constants.PI - x
+	elif x < -constants.HALF_PI:
+		x = -constants.PI - x
+	auto square = x * x
+	auto term = x
+	auto total = x
+	for n: int in 1..10:
+		var order: float = convert(n, float)?
+		term *= -square / ((2.0 * order) * (2.0 * order + 1.0))
+		total += term
+	return total
+
+export func cos(angle: float) -> float:
+	var x: float = abs(wrap_angle(angle))
+	auto sign = 1.0
+	if x > constants.HALF_PI:
+		x = constants.PI - x
+		sign = -1.0
+	auto square = x * x
+	auto term = 1.0
+	auto total = term
+	for n: int in 1..10:
+		var order: float = convert(n, float)?
+		term *= -square / ((2.0 * order - 1.0) * (2.0 * order))
+		total += term
+	return sign * total
+
+export func tan(angle: float) -> float:
+	auto denominator = cos(angle)
+	if abs(denominator) < 1e-14:
+		throw "tangent is undefined near an odd multiple of pi/2"
+	return sin(angle) / denominator
+
+func atan_series(x: float) -> float:
+	auto power = x
+	auto result = x
+	auto square = x * x
+	for n: int in 1..24:
+		power *= -square
+		var order: float = convert(n, float)?
+		result += power / (2.0 * order + 1.0)
+	return result
+
+export func atan(value: float) -> float:
+	if value != value:
+		throw "atan needs a non-NaN value"
+	auto x = abs(value)
+	auto reciprocal = x > 1.0
+	if reciprocal:
+		x = 1.0 / x
+	auto principal = constants.PI / 4.0 + atan_series((x - 1.0) / (x + 1.0)) if x > constants.SQRT2 - 1.0 else atan_series(x)
+	if reciprocal:
+		principal = constants.HALF_PI - principal
+	return -principal if value < 0.0 else principal
+
+export func atan2(y: float, x: float) -> float:
+	if x - x != 0.0 or y - y != 0.0:
+		throw "atan2 needs finite coordinates"
+	if x == 0.0:
+		if y == 0.0:
+			throw "atan2 is undefined at the origin"
+		return constants.HALF_PI if y > 0.0 else -constants.HALF_PI
+	auto angle = atan(y / x)
+	if x < 0.0:
+		angle += constants.PI if y >= 0.0 else -constants.PI
+	return angle
+
+export func asin(x: float) -> float:
+	if x != x or abs(x) > 1.0:
+		throw "asin accepts values in [-1, 1]"
+	return atan2(x, sqrt((1.0 - x) * (1.0 + x)))
+
+export func acos(x: float) -> float:
+	return constants.HALF_PI - asin(x)
+
+export func sinc(x: float) -> float:
+	return 1.0 if x == 0.0 else sin(x) / x

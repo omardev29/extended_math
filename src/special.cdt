@@ -1,0 +1,51 @@
+import constants
+import exponential
+
+export func erf(x: float) -> float:
+	if x != x:
+		throw "erf needs a non-NaN value"
+	if x == 0.0:
+		return x
+	if abs(x) >= 8.0:
+		return 1.0 if x > 0.0 else -1.0
+	auto t = 1.0 / (1.0 + 0.3275911 * abs(x))
+	auto polynomial = (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t)
+	auto result = 1.0 - polynomial * exponential.exp(-x * x)
+	return -result if x < 0.0 else result
+
+export func normal_cdf(x: float) -> float:
+	return 0.5 * (1.0 + erf(x / constants.SQRT2))
+
+export func normal_pdf(x: float) -> float:
+	if x != x:
+		throw "normal_pdf needs a non-NaN value"
+	if abs(x) > 37.0:
+		return 0.0
+	return exponential.exp(-0.5 * x * x) / sqrt(constants.TAU)
+
+export func log_gamma(x: float) -> float:
+	if x <= 0.0 or x - x != 0.0:
+		throw "log_gamma requires a finite positive argument"
+	if x < 0.5:
+		return log_gamma(1.0 + x) - exponential.ln(x)
+	auto z = x - 1.0
+	auto accumulator = 0.9999999999998099
+	accumulator += 676.5203681218851 / (z + 1.0)
+	accumulator -= 1259.1392167224028 / (z + 2.0)
+	accumulator += 771.3234287776531 / (z + 3.0)
+	accumulator -= 176.6150291621406 / (z + 4.0)
+	accumulator += 12.507343278686905 / (z + 5.0)
+	accumulator -= 0.13857109526572012 / (z + 6.0)
+	accumulator += 9.984369578019572e-6 / (z + 7.0)
+	accumulator += 1.5056327351493116e-7 / (z + 8.0)
+	auto t = z + 7.5
+	return 0.9189385332046727 + (z + 0.5) * exponential.ln(t) - t + exponential.ln(accumulator)
+
+export func gamma(x: float) -> float:
+	return exponential.exp(log_gamma(x))
+
+export func log_beta(a: float, b: float) -> float:
+	return log_gamma(a) + log_gamma(b) - log_gamma(a + b)
+
+export func beta(a: float, b: float) -> float:
+	return exponential.exp(log_beta(a, b))

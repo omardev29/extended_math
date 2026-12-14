@@ -1,0 +1,8 @@
+export const PI: float = 3.141592653589793
+export const TAU: float = 6.283185307179586
+export const HALF_PI: float = 1.5707963267948966
+export const E: float = 2.718281828459045
+export const LN2: float = 0.6931471805599453
+export const LN10: float = 2.302585092994046
+export const SQRT2: float = 1.4142135623730951
+export const PHI: float = 1.618033988749895

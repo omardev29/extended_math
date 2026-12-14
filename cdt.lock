@@ -1,0 +1,13 @@
+version = 1
+
+[[resolutions."x86_64-unknown-linux-gnu:debug:__DEBUG__=true,__RELEASE__=false,__UNIX__=true,__WIN32__=false"]]
+edition = 2027
+id = 0
+
+[resolutions."x86_64-unknown-linux-gnu:debug:__DEBUG__=true,__RELEASE__=false,__UNIX__=true,__WIN32__=false".dependencies]
+
+[[resolutions."x86_64-unknown-linux-gnu:release:__DEBUG__=false,__RELEASE__=true,__UNIX__=true,__WIN32__=false"]]
+edition = 2027
+id = 0
+
+[resolutions."x86_64-unknown-linux-gnu:release:__DEBUG__=false,__RELEASE__=true,__UNIX__=true,__WIN32__=false".dependencies]

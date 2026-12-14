@@ -1,0 +1,6 @@
+[package]
+name = "extended_math"
+kind = "library"
+standard = 2027
+source = "src"
+entry = "src/lib.cdt"

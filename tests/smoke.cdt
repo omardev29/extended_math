@@ -1,0 +1,82 @@
+import lib as math
+
+func close(actual: float, expected: float, tolerance: float = 1e-11) -> void:
+	if not math.almost_equal(actual, expected, tolerance, tolerance):
+		throw "numeric reference did not match"
+
+func integers() -> void:
+	if math.gcd(84, 30) != 6 or math.lcm(21, 6) != 42:
+		throw "integer arithmetic failed"
+	if math.factorial(10) != 3628800 or math.fibonacci(92) != 7540113804746346429:
+		throw "integer sequence failed"
+	if math.binomial(52, 5) != 2598960 or not math.is_prime(104729):
+		throw "combinatorics or primality failed"
+	if math.pow_mod(7, 4, 19) != 7 or math.floor_mod(-4, 5) != 1:
+		throw "modular arithmetic failed"
+	if math.mul_mod(9223372036854775806, 9223372036854775806, 9223372036854775807) != 1:
+		throw "full-width modular multiplication failed"
+	if math.integer_sqrt(9223372036854775807) != 3037000499:
+		throw "integer square root failed"
+
+func real_functions() -> void:
+	close(math.hypot(3.0, 4.0), 5.0)
+	close(math.hypot(3.0e180, 4.0e180), 5.0e180)
+	close(math.distance3(1.0, 2.0, 3.0, 3.0, 5.0, 9.0), 7.0)
+	close(math.sin(math.PI / 6.0), 0.5)
+	close(math.sin(-math.PI / 6.0), -0.5)
+	close(math.cos(math.PI), -1.0)
+	close(math.tan(math.PI / 4.0), 1.0)
+	close(math.atan2(1.0, -1.0), 3.0 * math.PI / 4.0)
+	close(math.asin(0.5), math.PI / 6.0)
+	close(math.acos(0.5), math.PI / 3.0)
+	close(math.exp(1.0), math.E)
+	close(math.ln(128.0), 7.0 * math.LN2)
+	close(math.pow_real(4.0, -0.5), 0.5)
+	close(math.expm1(1.0e-12) / 1.0e-12, 1.0)
+	close(math.log1p(1.0e-12) / 1.0e-12, 1.0)
+	close(math.tanh(30.0), 1.0)
+
+func datasets() -> void:
+	var xs: Array[float] = [1.0, 2.0, 3.0, 4.0]
+	var ys: Array[float] = [3.0, 5.0, 7.0, 9.0]
+	close(math.mean(xs.view()), 2.5)
+	close(math.variance(xs.view()), 1.25)
+	close(math.sample_variance(xs.view()), 1.6666666666666667)
+	close(math.correlation(xs.view(), ys.view()), 1.0)
+	close(math.regression_slope(xs.view(), ys.view()), 2.0)
+	close(math.regression_intercept(xs.view(), ys.view()), 1.0)
+	close(math.dot(xs.view(), ys.view()), 70.0)
+	close(math.norm2(xs.view()), sqrt(30.0))
+
+func distributions() -> void:
+	close(math.gamma(6.0), 120.0)
+	close(math.gamma(0.5), sqrt(math.PI))
+	close(math.beta(2.0, 3.0), 1.0 / 12.0)
+	close(math.erf(1.0), 0.8427007929497149, 2e-7)
+	close(math.normal_cdf(0.0), 0.5)
+	close(math.normal_pdf(0.0), 0.3989422804014327)
+
+func checked_domains() -> void:
+	auto errors = 0
+	try:
+		math.ln(0.0)
+	catch reason: str:
+		errors += 1
+	try:
+		math.factorial(21)
+	catch reason: str:
+		errors += 1
+	try:
+		math.atan2(0.0, 0.0)
+	catch reason: str:
+		errors += 1
+	if errors != 3:
+		throw "expected recoverable math errors"
+
+func main() -> void:
+	integers()
+	real_functions()
+	datasets()
+	distributions()
+	checked_domains()
+	println("extended_math smoke checks passed")

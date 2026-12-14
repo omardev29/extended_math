@@ -1,0 +1,108 @@
+export func gcd(a: int, b: int) -> int:
+	if a < 0 or b < 0:
+		throw "gcd accepts nonnegative integers"
+	auto left = a
+	auto right = b
+	while right != 0:
+		auto remainder = left % right
+		left = right
+		right = remainder
+	return left
+
+export func lcm(a: int, b: int) -> int:
+	auto divisor = gcd(a, b)
+	if divisor == 0:
+		return 0
+	return checked_mul(a / divisor, b)?
+
+export func factorial(n: int) -> int:
+	if n < 0 or n > 20:
+		throw "factorial accepts 0 through 20"
+	auto result = 1
+	for value: int in 2..n + 1:
+		result *= value
+	return result
+
+export func fibonacci(n: int) -> int:
+	if n < 0 or n > 92:
+		throw "fibonacci accepts 0 through 92"
+	if n == 0:
+		return 0
+	auto previous = 0
+	auto current = 1
+	for index: int in 1..n:
+		auto next = previous + current
+		previous = current
+		current = next
+	return current
+
+export func binomial(n: int, k: int) -> int:
+	if k < 0 or n < k:
+		throw "binomial needs 0 <= k <= n"
+	auto count = min(k, n - k)
+	auto result = 1
+	for index: int in 1..count + 1:
+		auto top = n - count + index
+		auto common = gcd(top, index)
+		result = checked_mul(result / (index / common), top / common)?
+	return result
+
+export func is_prime(n: int) -> bool:
+	if n < 2:
+		return false
+	if n % 2 == 0:
+		return n == 2
+	auto divisor = 3
+	while divisor <= n / divisor:
+		if n % divisor == 0:
+			return false
+		divisor += 2
+	return true
+
+export func floor_mod(value: int, modulus: int) -> int:
+	if modulus <= 0:
+		throw "modulus must be positive"
+	auto residue = value % modulus
+	return residue + modulus if residue < 0 else residue
+
+func add_mod(a: int, b: int, modulus: int) -> int:
+	auto remaining = modulus - b
+	return a - remaining if a >= remaining else a + b
+
+export func mul_mod(a: int, b: int, modulus: int) -> int:
+	auto left = floor_mod(a, modulus)
+	auto right = floor_mod(b, modulus)
+	auto result = 0
+	while right != 0:
+		if right % 2 == 1:
+			result = add_mod(result, left, modulus)
+		right /= 2
+		left = add_mod(left, left, modulus)
+	return result
+
+export func pow_mod(base: int, exponent: int, modulus: int) -> int:
+	if exponent < 0:
+		throw "modular exponent must be nonnegative"
+	auto factor = floor_mod(base, modulus)
+	auto power = exponent
+	auto result = floor_mod(1, modulus)
+	while power != 0:
+		if power % 2 == 1:
+			result = mul_mod(result, factor, modulus)
+		power /= 2
+		if power != 0:
+			factor = mul_mod(factor, factor, modulus)
+	return result
+
+export func integer_sqrt(n: int) -> int:
+	if n < 0:
+		throw "integer_sqrt accepts nonnegative integers"
+	auto low = 0
+	auto high = min(n, 3037000499) + 1
+	while low + 1 < high:
+		auto middle = low + (high - low) / 2
+		if middle <= n / middle:
+			low = middle
+		else:
+			high = middle
+	return low

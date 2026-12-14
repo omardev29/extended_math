@@ -1,0 +1,86 @@
+// Public API for the extended_math C∆ package.
+import constants
+import arithmetic
+import integers
+import trig
+import exponential
+import statistics
+import special
+
+export using constants.PI
+export using constants.TAU
+export using constants.HALF_PI
+export using constants.E
+export using constants.LN2
+export using constants.LN10
+export using constants.SQRT2
+export using constants.PHI
+
+export using arithmetic.square
+export using arithmetic.cube
+export using arithmetic.clamp01
+export using arithmetic.lerp
+export using arithmetic.inverse_lerp
+export using arithmetic.remap
+export using arithmetic.smoothstep
+export using arithmetic.smootherstep
+export using arithmetic.hypot
+export using arithmetic.hypot3
+export using arithmetic.distance2
+export using arithmetic.distance3
+export using arithmetic.almost_equal
+
+export using integers.gcd
+export using integers.lcm
+export using integers.factorial
+export using integers.fibonacci
+export using integers.binomial
+export using integers.is_prime
+export using integers.floor_mod
+export using integers.mul_mod
+export using integers.pow_mod
+export using integers.integer_sqrt
+
+export using trig.radians
+export using trig.degrees
+export using trig.wrap_angle
+export using trig.sin
+export using trig.cos
+export using trig.tan
+export using trig.atan
+export using trig.atan2
+export using trig.asin
+export using trig.acos
+export using trig.sinc
+
+export using exponential.exp
+export using exponential.expm1
+export using exponential.ln
+export using exponential.log1p
+export using exponential.log2
+export using exponential.log10
+export using exponential.pow_real
+export using exponential.sinh
+export using exponential.cosh
+export using exponential.tanh
+
+export using statistics.sum
+export using statistics.mean
+export using statistics.variance
+export using statistics.sample_variance
+export using statistics.stddev
+export using statistics.rms
+export using statistics.covariance
+export using statistics.correlation
+export using statistics.regression_slope
+export using statistics.regression_intercept
+export using statistics.dot
+export using statistics.norm2
+
+export using special.erf
+export using special.normal_cdf
+export using special.normal_pdf
+export using special.log_gamma
+export using special.gamma
+export using special.log_beta
+export using special.beta

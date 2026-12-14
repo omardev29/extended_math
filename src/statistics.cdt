@@ -1,0 +1,97 @@
+import arithmetic
+
+export func sum(values: Slice[float]) -> float:
+	auto result = 0.0
+	auto correction = 0.0
+	for element: float in values:
+		auto corrected = element - correction
+		auto next = result + corrected
+		correction = (next - result) - corrected
+		result = next
+	return result
+
+export func mean(values: Slice[float]) -> float:
+	if len(values) == 0:
+		throw "mean needs at least one observation"
+	var count: float = convert(len(values), float)?
+	return sum(values) / count
+
+func variance_with_offset(values: Slice[float], offset: int) -> float:
+	if len(values) <= offset:
+		throw "insufficient observations for variance"
+	auto count = 0.0
+	auto average = 0.0
+	auto squared = 0.0
+	for element: float in values:
+		count += 1.0
+		auto difference = element - average
+		average += difference / count
+		squared += difference * (element - average)
+	var correction: float = convert(offset, float)?
+	return squared / (count - correction)
+
+export func variance(values: Slice[float]) -> float:
+	return variance_with_offset(values, 0)
+
+export func sample_variance(values: Slice[float]) -> float:
+	return variance_with_offset(values, 1)
+
+export func stddev(values: Slice[float]) -> float:
+	return sqrt(variance(values))
+
+export func rms(values: Slice[float]) -> float:
+	if len(values) == 0:
+		throw "rms needs observations"
+	auto largest = 0.0
+	for item: float in values:
+		largest = max(largest, abs(item))
+	if largest == 0.0:
+		return 0.0
+	auto squares = 0.0
+	for item: float in values:
+		auto scaled = item / largest
+		squares += scaled * scaled
+	var count: float = convert(len(values), float)?
+	return largest * sqrt(squares / count)
+
+export func covariance(xs: Slice[float], ys: Slice[float]) -> float:
+	if len(xs) == 0 or len(xs) != len(ys):
+		throw "covariance needs equal nonempty samples"
+	auto average_x = mean(xs)
+	auto average_y = mean(ys)
+	auto total = 0.0
+	for index: int in 0..len(xs):
+		total += (xs[index] - average_x) * (ys[index] - average_y)
+	var count: float = convert(len(xs), float)?
+	return total / count
+
+export func correlation(xs: Slice[float], ys: Slice[float]) -> float:
+	auto cov = covariance(xs, ys)
+	auto scale = stddev(xs) * stddev(ys)
+	if scale == 0.0:
+		throw "correlation needs variation in both samples"
+	return cov / scale
+
+export func regression_slope(xs: Slice[float], ys: Slice[float]) -> float:
+	auto cov = covariance(xs, ys)
+	auto spread = variance(xs)
+	if spread == 0.0:
+		throw "regression needs variation in the predictor"
+	return cov / spread
+
+export func regression_intercept(xs: Slice[float], ys: Slice[float]) -> float:
+	return mean(ys) - regression_slope(xs, ys) * mean(xs)
+
+export func dot(xs: Slice[float], ys: Slice[float]) -> float:
+	if len(xs) != len(ys):
+		throw "dot needs equally sized vectors"
+	auto total = 0.0
+	for index: int in 0..len(xs):
+		total += xs[index] * ys[index]
+	return total
+
+export func norm2(values: Slice[float]) -> float:
+	auto total = 0.0
+	for value: float in values:
+		total = arithmetic.hypot(total, value)
+	return total
