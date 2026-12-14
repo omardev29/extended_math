@@ -1,3 +1,4 @@
+import std.math as std_math
 import lib as math
 
 func close(actual: float, expected: float, tolerance: float = 1e-11) -> void:
@@ -46,11 +47,11 @@ func datasets() -> void:
 	close(math.regression_slope(xs.view(), ys.view()), 2.0)
 	close(math.regression_intercept(xs.view(), ys.view()), 1.0)
 	close(math.dot(xs.view(), ys.view()), 70.0)
-	close(math.norm2(xs.view()), sqrt(30.0))
+	close(math.norm2(xs.view()), std_math.sqrt(30.0))
 
 func distributions() -> void:
 	close(math.gamma(6.0), 120.0)
-	close(math.gamma(0.5), sqrt(math.PI))
+	close(math.gamma(0.5), std_math.sqrt(math.PI))
 	close(math.beta(2.0, 3.0), 1.0 / 12.0)
 	close(math.erf(1.0), 0.8427007929497149, 2e-7)
 	close(math.normal_cdf(0.0), 0.5)

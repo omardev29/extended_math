@@ -1,3 +1,4 @@
+import std.math
 export func square(x: float) -> float:
 	return x * x
 
@@ -5,7 +6,7 @@ export func cube(x: float) -> float:
 	return x * x * x
 
 export func clamp01(x: float) -> float:
-	return clamp(x, 0.0, 1.0)
+	return math.clamp(x, 0.0, 1.0)
 
 export func lerp(start: float, stop: float, amount: float) -> float:
 	return start * (1.0 - amount) + stop * amount
@@ -31,12 +32,12 @@ export func hypot(x: float, y: float) -> float:
 		return x
 	if y != y:
 		return y
-	var hi: float = max(abs(x), abs(y))
-	var lo: float = min(abs(x), abs(y))
+	var hi: float = math.max(math.abs(x), math.abs(y))
+	var lo: float = math.min(math.abs(x), math.abs(y))
 	if hi == 0.0 or hi - hi != 0.0:
 		return hi
 	auto ratio = lo / hi
-	return hi * sqrt(1.0 + ratio * ratio)
+	return hi * math.sqrt(1.0 + ratio * ratio)
 
 export func hypot3(x: float, y: float, z: float) -> float:
 	return hypot(hypot(x, y), z)
@@ -54,4 +55,4 @@ export func almost_equal(a: float, b: float, relative: float, absolute: float) -
 		return true
 	if a - a != 0.0 or b - b != 0.0:
 		return false
-	return abs(a - b) <= max(absolute, relative * max(abs(a), abs(b)))
+	return math.abs(a - b) <= math.max(absolute, relative * math.max(math.abs(a), math.abs(b)))

@@ -1,3 +1,4 @@
+import std.math
 export func gcd(a: int, b: int) -> int:
 	if a < 0 or b < 0:
 		throw "gcd accepts nonnegative integers"
@@ -13,7 +14,7 @@ export func lcm(a: int, b: int) -> int:
 	auto divisor = gcd(a, b)
 	if divisor == 0:
 		return 0
-	return checked_mul(a / divisor, b)?
+	return math.checked_mul(a / divisor, b)?
 
 export func factorial(n: int) -> int:
 	if n < 0 or n > 20:
@@ -39,12 +40,12 @@ export func fibonacci(n: int) -> int:
 export func binomial(n: int, k: int) -> int:
 	if k < 0 or n < k:
 		throw "binomial needs 0 <= k <= n"
-	auto count = min(k, n - k)
+	auto count = math.min(k, n - k)
 	auto result = 1
 	for index: int in 1..count + 1:
 		auto top = n - count + index
 		auto common = gcd(top, index)
-		result = checked_mul(result / (index / common), top / common)?
+		result = math.checked_mul(result / (index / common), top / common)?
 	return result
 
 export func is_prime(n: int) -> bool:
@@ -98,7 +99,7 @@ export func integer_sqrt(n: int) -> int:
 	if n < 0:
 		throw "integer_sqrt accepts nonnegative integers"
 	auto low = 0
-	auto high = min(n, 3037000499) + 1
+	auto high = math.min(n, 3037000499) + 1
 	while low + 1 < high:
 		auto middle = low + (high - low) / 2
 		if middle <= n / middle:

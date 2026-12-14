@@ -1,9 +1,10 @@
+import std.math
 import constants
 
 export func exp(x: float) -> float:
 	if x != x or x < -700.0 or x > 700.0:
 		throw "exp accepts finite values in [-700, 700]"
-	auto exponent = convert(round(x / constants.LN2), int)?
+	auto exponent = convert(math.round(x / constants.LN2), int)?
 	var scaled: float = convert(exponent, float)?
 	auto residual = x - scaled * constants.LN2
 	auto term = 1.0
@@ -17,7 +18,7 @@ export func exp(x: float) -> float:
 	return result * (2.0 ** exponent)
 
 export func expm1(x: float) -> float:
-	if abs(x) > 0.125 or x != x:
+	if math.abs(x) > 0.125 or x != x:
 		return exp(x) - 1.0
 	auto term = x
 	auto result = x
@@ -49,7 +50,7 @@ export func ln(x: float) -> float:
 	return 2.0 * result + exponent * constants.LN2
 
 export func log1p(x: float) -> float:
-	if abs(x) > 0.125 or x != x:
+	if math.abs(x) > 0.125 or x != x:
 		return ln(1.0 + x)
 	auto power = x
 	auto result = x
@@ -77,8 +78,8 @@ export func cosh(x: float) -> float:
 	return (exp(x) + exp(-x)) * 0.5
 
 export func tanh(x: float) -> float:
-	if abs(x) >= 20.0:
+	if math.abs(x) >= 20.0:
 		return 1.0 if x > 0.0 else -1.0
-	auto term = expm1(2.0 * abs(x))
+	auto term = expm1(2.0 * math.abs(x))
 	auto ratio = term / (term + 2.0)
 	return -ratio if x < 0.0 else ratio

@@ -1,3 +1,4 @@
+import std.math
 import constants
 
 export func radians(degrees: float) -> float:
@@ -32,7 +33,7 @@ export func sin(angle: float) -> float:
 	return total
 
 export func cos(angle: float) -> float:
-	var x: float = abs(wrap_angle(angle))
+	var x: float = math.abs(wrap_angle(angle))
 	auto sign = 1.0
 	if x > constants.HALF_PI:
 		x = constants.PI - x
@@ -48,7 +49,7 @@ export func cos(angle: float) -> float:
 
 export func tan(angle: float) -> float:
 	auto denominator = cos(angle)
-	if abs(denominator) < 1e-14:
+	if math.abs(denominator) < 1e-14:
 		throw "tangent is undefined near an odd multiple of pi/2"
 	return sin(angle) / denominator
 
@@ -65,7 +66,7 @@ func atan_series(x: float) -> float:
 export func atan(value: float) -> float:
 	if value != value:
 		throw "atan needs a non-NaN value"
-	auto x = abs(value)
+	auto x = math.abs(value)
 	auto reciprocal = x > 1.0
 	if reciprocal:
 		x = 1.0 / x
@@ -87,9 +88,9 @@ export func atan2(y: float, x: float) -> float:
 	return angle
 
 export func asin(x: float) -> float:
-	if x != x or abs(x) > 1.0:
+	if x != x or math.abs(x) > 1.0:
 		throw "asin accepts values in [-1, 1]"
-	return atan2(x, sqrt((1.0 - x) * (1.0 + x)))
+	return atan2(x, math.sqrt((1.0 - x) * (1.0 + x)))
 
 export func acos(x: float) -> float:
 	return constants.HALF_PI - asin(x)

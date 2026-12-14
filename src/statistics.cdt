@@ -1,3 +1,4 @@
+import std.math
 import arithmetic
 
 export func sum(values: Slice[float]) -> float:
@@ -37,14 +38,14 @@ export func sample_variance(values: Slice[float]) -> float:
 	return variance_with_offset(values, 1)
 
 export func stddev(values: Slice[float]) -> float:
-	return sqrt(variance(values))
+	return math.sqrt(variance(values))
 
 export func rms(values: Slice[float]) -> float:
 	if len(values) == 0:
 		throw "rms needs observations"
 	auto largest = 0.0
 	for item: float in values:
-		largest = max(largest, abs(item))
+		largest = math.max(largest, math.abs(item))
 	if largest == 0.0:
 		return 0.0
 	auto squares = 0.0
@@ -52,7 +53,7 @@ export func rms(values: Slice[float]) -> float:
 		auto scaled = item / largest
 		squares += scaled * scaled
 	var count: float = convert(len(values), float)?
-	return largest * sqrt(squares / count)
+	return largest * math.sqrt(squares / count)
 
 export func covariance(xs: Slice[float], ys: Slice[float]) -> float:
 	if len(xs) == 0 or len(xs) != len(ys):
